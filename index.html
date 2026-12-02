@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#0c111b" name="theme-color"/>
+<meta content="Frost privacy policy. Learn how Frost accesses and stores your local music library and playback preferences." name="description"/>
+<title>Privacy Policy · Frost</title>
+<style>
+    :root{color-scheme:dark;--bg:#0c111b;--panel:#131a2a;--ink:#f0f1f7;--muted:#a3a9ba;--accent:#9aa5ff;--line:#2a3247;--max:760px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#222c4938,transparent 34rem),var(--bg);color:var(--ink);font:16px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:var(--accent);text-underline-offset:3px}a:hover{color:white}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:3px}.shell{max-width:var(--max);margin:auto;padding:clamp(26px,7vw,72px) clamp(20px,5vw,44px) 42px}.top{display:flex;align-items:center;gap:11px;color:var(--muted);font-size:.9rem;letter-spacing:.08em;text-transform:uppercase}.mark{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 22px #9aa5ffaa}h1{font-size:clamp(2.4rem,8vw,4rem);letter-spacing:-.055em;line-height:1.06;margin:48px 0 18px} .lede{font-size:1.16rem;line-height:1.75;color:#d4d8e5;max-width:610px}.updated{color:var(--muted);font-size:.88rem;margin:22px 0 32px}.summary{padding:20px 22px;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:26px 0 48px}.summary p{margin:0}.summary strong{color:white}h2{font-size:1.38rem;letter-spacing:-.02em;margin:42px 0 12px;line-height:1.35}p{margin:0 0 16px}ul{padding-left:22px;margin:10px 0 20px}li{padding-left:3px;margin:7px 0;color:#d4d8e5}li::marker{color:var(--accent)}.muted{color:var(--muted)}.contact{padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-top:14px;overflow-wrap:anywhere}footer{border-top:1px solid var(--line);margin-top:64px;padding-top:20px;color:var(--muted);font-size:.85rem}
+    @media(min-width:720px){.shell{padding-top:66px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+<main class="shell">
+<div class="top"><span aria-hidden="true" class="mark"></span> Frost · Privacy</div>
+<h1>Privacy Policy</h1>
+<p class="lede">Frost is a music player designed for local audio playback. It reads the audio library you permit it to access and stores library records, playlists, listening counts and audio presets on your device, subject to Android backup settings.</p>
+<p class="updated"><strong>Effective date:</strong> December 2, 2026 · <strong>Last reviewed:</strong> December 2, 2026</p>
+<aside class="summary"><p><strong>In brief.</strong> Frost has no account, analytics, advertising or in-app billing code identified in the audited Android release source and dependency declarations. Frost stores library metadata and playback preferences locally. Android’s app-data backup is enabled and its supplied rules do not exclude application data. Frost also requests network permissions through its bundled networking and media playback dependencies. See below for what was and was not verified.</p></aside>
+<h2>Who operates Frost</h2>
+<p>Frost is published by <strong>Alan Bebido</strong>. For privacy questions or requests, contact <strong>alanbebido.developer@gmail.com</strong>.</p>
+<h2>Information handled on your device</h2>
+<p>When you grant audio access, Frost scans music items in Android MediaStore. It reads each item’s title, artist, album, duration and content URI. When you choose an audio file using Android’s file picker, Frost reads the selected file’s display name and URI. Android gives Frost access to the selected item.</p>
+<p>Frost stores track metadata and a content URI, favorite status, a play count, playlist names and descriptions, playlist membership, and saved audio-effect presets in a local Room database. Successful track playback increments its play count. The library’s “Recently played” view sorts tracks by their stored counts. Frost uses a local shared preference to remember whether onboarding has finished. The database file is named <code>beatflow_database</code>.</p>
+<p>Frost processes audio on the device for playback and audio effects. It creates temporary playback position, spectrum and effect state in memory. Audio is not recorded through the microphone. Frost does not request the microphone permission in the audited release manifest.</p>
+<p>Frost itself does not upload the scanned library, file names, listening counts, playlists, favorites, preset settings or audio to a Frost-operated server in the source paths reviewed. Frost has no account or authentication flow identified in those paths.</p>
+<h2>Permissions and network access</h2>
+<p>Frost requests <code>READ_MEDIA_AUDIO</code> on Android 13 and later, and <code>READ_EXTERNAL_STORAGE</code> through Android 12L, to scan and play local music. It requests <code>FOREGROUND_SERVICE</code> and <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code> for its background playback service and media notification.</p>
+<p>Frost includes networking and media playback libraries (OkHttp, Retrofit and Media3 ExoPlayer). These dependencies add internet and network-state permissions. No remote API request or external data endpoint was identified in the reviewed application source. Network behavior of all bundled components has not yet been independently verified.</p>
+<p>No analytics, crash reporting, advertising or Google Play Billing integration was identified in the reviewed application source and dependencies. The behavior of all components in the final signed release has not yet been independently verified.</p>
+<h2>Data security</h2><p>Frost uses Android’s application-private storage and permission mechanisms for its local database and preferences. Android controls access to media files and manages its own backup and restore services.</p><h2>Android backups and retention</h2>
+<p>The audited manifest sets <code>allowBackup="true"</code> and references Android cloud and device-transfer rules. The provided rules do not exclude Frost’s database or preferences. Android may back up eligible app data under the device and account backup settings. Backup transport, availability, retention and restoration are controlled by Android and the user’s Google account or device settings, not by a Frost-operated server. Frost does not provide a separate server-side copy or a data deletion request endpoint.</p>
+<p>You can remove individual playlists and saved presets and change favorite selections. Frost has no general in-app action to erase all library metadata, play counts, playlists, preferences or presets. You can clear app storage in Android settings or uninstall Frost to remove local app data, subject to Android backup and restoration behavior. Your original music files remain in their original locations. Local records are retained until changed or removed; no automatic expiry is implemented. You can also manage permissions in Android settings.</p>
+<h2>Sharing, third parties and other data uses</h2><p>For information about the hosting provider’s privacy practices, see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.</p>
+<p>The player includes a “Social Share Hub” preview interface. The reviewed source shows this preview but no Android share intent or transmission of the preview to a social service. Frost’s media playback service publishes the current track title and artist in the Android media notification and media session. Android and compatible system media surfaces can display this playback information on the device.</p>
+<p>Android and its backup services handle app installation, permission prompts, backup and restore. If you open the Privacy Policy link, Android passes it to an available browser or handler. The browser and GitHub Pages hosting service may receive ordinary connection information, such as the requested URL and IP address, under their own privacy practices. This policy page does not use developer-added analytics, cookies, tracking scripts or forms.</p>
+<p>No other data recipient or external endpoint was identified in the reviewed application source. The behavior of all bundled components has not yet been independently verified.</p>
+<h2>Children’s privacy</h2>
+<p>Frost does not ask users to provide a name, email address or account in the reviewed implementation. It does not implement an age gate.</p>
+<h2>Changes</h2>
+<p>The publisher may update this notice when the app’s data practices change. The effective date above identifies the version currently displayed. Material changes should also be communicated through the channels required by applicable law and Google Play.</p>
+<h2>Contact</h2>
+<div class="contact"><p><strong>Alan Bebido</strong></p><p><strong>Privacy email:</strong> <a href="mailto:alanbebido.developer@gmail.com">alanbebido.developer@gmail.com</a></p></div>
+<footer>Frost · Privacy Policy · Effective December 2, 2026</footer>
+</main>
+</body>
+</html>
